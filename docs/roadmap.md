@@ -66,6 +66,7 @@ advisory is about `define:vars`, which the site does not use.
 | 3 | [Projects redesigned, the CV follows](#3-projects-redesigned-the-cv-follows) | in progress |
 | 4 | [One template for a project](#4-one-template-for-a-project) | done |
 | 5 | [CV and LinkedIn brought in line](#5-cv-and-linkedin-brought-in-line) | later, as needed |
+| 6 | [Agent instructions](#6-agent-instructions) | planned |
 
 ## 1. Section rail on the home page
 
@@ -139,3 +140,15 @@ featured projects and `docs/guides/templates/project-card.md` for the rest. Each
 After items 3 and 4, bring the CV (the HTML source and both PDFs, see the
 [development guide](guides/development.md#the-cv)) and the LinkedIn profile in line with the site content, as
 needed. LinkedIn is edited by hand; nothing in this repository writes to it.
+
+## 6. Agent instructions
+
+There is no `CLAUDE.md` or `AGENTS.md`, so every agent session rediscovers that the site lives in `website/`, how
+the CV is rendered and the conventions in the [development guide](guides/development.md). Tracked in
+[#19](https://github.com/ManSe404/webpage/issues/19).
+
+- **Change:** a root `CLAUDE.md` (or `AGENTS.md` with a `CLAUDE.md` that points to it) with the commands in
+  `website/` and `files/cv/render.sh`, the conventions, the rule that the phone number comes only from the
+  `CV_PHONE` secret ([ADR 0005](adr/0005-cv-rendered-in-ci-with-the-phone-from-a-secret.md)), and the
+  repository's rules.
+- **Touches:** `CLAUDE.md` or `AGENTS.md` (new), `README.md`, `docs/reference/codebase.md`.
