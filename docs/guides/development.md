@@ -40,8 +40,8 @@ a project file usually needs the same change there.
 
 The PDF is not committed. CI renders it on every build with `files/cv/render.sh`, which fills the phone number
 into the `{{CV_PHONE}}` and `{{CV_PHONE_TEL}}` placeholders from the `CV_PHONE` repository secret
-([ADR 0005](../adr/0005-cv-rendered-in-ci-with-the-phone-from-a-secret.md)). To see the CV locally, or to have the
-dev server serve it, run from the repository root:
+([AGENTS.md](../../AGENTS.md)). To see the CV locally, or to have the dev server serve it, run from the
+repository root:
 
 ```bash
 cp files/cv/.env.example files/cv/.env   # once; put the real number in it, the file is not committed
@@ -70,5 +70,5 @@ changing them.
 A change updates the documents it makes wrong in the same commit: the [architecture](../architecture/overview.md),
 the [diagrams](../diagrams/) when the workflow or the parts change, the
 [feature catalogue](../product/features/README.md) when a feature is added or changes status, and the pages
-under [reference](../reference/). A new decision gets an ADR in [adr](../adr/); an accepted ADR is not edited,
-a new one supersedes it.
+under [reference](../reference/). A rule that must hold from now on goes into [AGENTS.md](../../AGENTS.md); the
+repository keeps no decision records.

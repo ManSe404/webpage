@@ -6,7 +6,7 @@
 #
 # The CV PDF is rendered here from files/cv/ with the CV_PHONE secret and is
 # never committed, so the phone number exists only in the published site
-# (docs/adr/0005-cv-rendered-in-ci-with-the-phone-from-a-secret.md).
+# (the rule is in AGENTS.md).
 #
 # This is the only workflow that publishes the site. The previous root-level
 # static.yml (which uploaded the whole repo verbatim) was removed when the v1
