@@ -18,7 +18,7 @@ offers is listed in the [feature catalogue](../product/features/README.md).
 ## Goals
 
 - Content changes without touching a component: projects are Markdown files of frontmatter, records are JSON
-  and CSV ([ADR 0001](../adr/0001-content-as-data-files.md)).
+  and CSV.
 - Numbers are computed from the data, so they cannot drift from it: the research page counts the publication
   list, and the home dashboard reduces the projects, career, education and publication files in
   `src/lib/dashboard.ts`. Only the years of experience are typed into `profile.json`.
@@ -96,7 +96,7 @@ There is no runtime beyond the browser. The flow that matters is check, build an
 | Manual run (`workflow_dispatch`) | The same as a push to `main`. |
 
 - `build` is a required check on `main`, which is why every pull request runs it: a pull request that skipped it
-  could not be merged ([ADR 0002](../adr/0002-every-pull-request-runs-the-required-build.md)).
+  could not be merged. The rule matches the job by name.
 - The build job runs on Node 24, with the npm cache keyed on `website/package-lock.json`, in `website/`.
 - The workflow's default permission is `contents: read`; only the deploy job gets `pages: write`,
   `id-token: write` and `actions: read`.
@@ -119,8 +119,10 @@ There is no runtime beyond the browser. The flow that matters is check, build an
 `files/cv/stefan-seman-cv.html` is the source of the CV; it mirrors the site data. The build job renders it to
 `website/public/files/stefan-seman-cv.pdf`, where `profile.json` links it, with `files/cv/render.sh` and WeasyPrint,
 filling in the phone number from the `CV_PHONE` secret; the PDF is never committed, so the number is only in the
-published CV ([ADR 0005](../adr/0005-cv-rendered-in-ci-with-the-phone-from-a-secret.md)). The fonts ship in
-`files/cv/fonts/`. Rendering it locally is in [development](../guides/development.md#the-cv).
+published CV. Pull requests that get no secrets (forks, Dependabot) render it with a placeholder number; a push to
+`main` without the secret fails. The Fira fonts ship in `files/cv/fonts/` and are loaded with `@font-face`, so the
+laptop and CI produce the same PDF, and the build fails when the PDF embeds any other font. Rendering it locally is
+in [development](../guides/development.md#the-cv).
 
 ## Earlier version
 
