@@ -2,6 +2,7 @@
 
 ```text
 README.md                     the profile, the featured projects, how the repository is laid out
+AGENTS.md                     the rules anyone changing the site must keep
 .gitignore                    keeps agent and editor tooling, secrets, build output and local environment files out
 .github/workflows/
   deploy-website.yml          checks and builds every pull request; deploys to Pages on a push to main or a manual run
@@ -62,7 +63,7 @@ docs/                         this documentation
   roadmap.md                  fixes and planned work
   architecture/overview.md    how the site is built
   diagrams/                   context, container, build and deploy (Mermaid)
-  adr/                        the decisions and why
+  adr/                        no decision records; the rules are in AGENTS.md
   reference/                  this map and the content model
   guides/                     setup and development
 ```
