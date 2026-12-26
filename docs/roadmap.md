@@ -165,13 +165,14 @@ the owner's repositories share.
   generated from `docs/` (`make docs`) and CI fails when it is stale. Added:
   [personal data](architecture/personal-data.md), the [testing guide](guides/testing.md) and
   [operations](operations/README.md).
-- **Open:** the numbers `research.astro` computes in its own frontmatter and the functions of
-  `src/lib/dashboard.ts` that take collection entries have no test; moving the research numbers into a module
-  would make them testable.
-- **Open:** the rest of the layout: `product/users-and-problems.md`, `product/glossary.md`,
-  `architecture/components/`, `runtime.md`, `data.md`, `deployment.md`, `crosscutting.md`, `risks.md`,
-  `reference/configuration.md` and `guides/release.md`; `docs/diagrams/` to the shared Mermaid conventions; the
-  notebook facts (outcome, problems, components, flows) as YAML headers, which today exist only in
-  `docs/README.md` and `architecture/personal-data.md`.
+- **Done:** the numbers of the research page are computed in `website/src/lib/research.ts` and tested
+  (`website/tests/research.test.ts`); the built research page is byte for byte what it was.
+- **Done:** the rest of the layout: `product/users-and-problems.md`, `product/glossary.md`,
+  `architecture/components/` (eight parts), `runtime.md`, `data.md`, `deployment.md`, `crosscutting.md`,
+  `risks.md`, `reference/configuration.md`, `reference/cli.md`, `reference/api.md` and `guides/release.md`; the
+  three hand-drawn diagrams follow the shared Mermaid conventions; the notebook facts (problems, quality goals,
+  constraints, open questions, components, flows) are YAML headers, and the notebook draws them.
+- **Open:** the functions of `src/lib/dashboard.ts` that take collection entries and `src/lib/vitals.ts` have no
+  test. The vision has no measured outcome, because the site measures nothing about its visitors.
 - **Open:** `files/stefan_context.txt`, a hand-kept text summary of the profile tracked next to the site: keep
   it here, generate it from the site data, or move it out of the repository.
