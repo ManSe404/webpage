@@ -8,8 +8,11 @@
 Before a commit, run what CI runs on every pull request:
 
 ```bash
-cd website && npm run check && npm run build
+make check        # from the root: astro check, the tests, the build and the docs overview
 ```
+
+The same in `website/`: `npm run check && npm test && npm run build`. What the tests cover is in the
+[testing guide](testing.md).
 
 Watch the build output for `[timeline] UNCONFIRMED DATE` warnings: the career timeline
 (`website/src/components/hive/HivePanels.astro`) prints one for every role in `experience.json` whose start

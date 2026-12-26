@@ -22,10 +22,14 @@ Pages does.
 
 ## Build what CI builds
 
+From the repository root, `make install` and `make check` run the steps below and check the generated
+`docs/index.html`; `make help` lists every target.
+
 ```bash
 cd website
 npm ci
 npm run check      # astro check: types in .astro and .ts files
+npm test           # offline tests (website/tests)
 npm run build      # static output in website/dist
 npm run preview    # serve the built output
 ```

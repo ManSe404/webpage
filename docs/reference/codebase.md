@@ -3,9 +3,10 @@
 ```text
 README.md                     the profile, the featured projects, how the repository is laid out
 AGENTS.md                     the rules anyone changing the site must keep
+Makefile                      one command per verb: install, lint, typecheck, test, build, check, dev, docs, docs-check
 .gitignore                    keeps agent and editor tooling, secrets, build output and local environment files out
 .github/workflows/
-  deploy-website.yml          checks and builds every pull request; deploys to Pages on a push to main or a manual run
+  deploy-website.yml          checks, tests and builds every pull request; deploys to Pages on a push to main or a manual run
 files/
   cv/stefan-seman-cv.html     source of the CV; the phone number is a placeholder
   cv/render.sh                renders the CV with WeasyPrint, phone number from CV_PHONE (CI secret or cv/.env)
@@ -15,10 +16,11 @@ files/
 website/                      the Astro project
   .gitignore                  node_modules, dist and .astro
   astro.config.mjs            site, base (/webpage), trailing slash, directory build format
-  package.json                scripts dev, build, preview, check; astro as the only runtime dependency
+  package.json                scripts dev, build, preview, check, test; astro as the only runtime dependency
   package-lock.json           the lockfile CI installs from with npm ci
   tsconfig.json               Astro's strict TypeScript settings
   README.md                   commands, where content lives, how to add a project or a publication
+  tests/                      offline tests run by node --test: csv, publications (h-index and the tracked list), signal, honeycomb
   public/
     files/                    the CV PDF the site links, rendered there by files/cv/render.sh (not committed)
     images/                   site icon (favicon.svg; favicon.png and apple-touch-icon.png are renders of it) and the link-preview card share-card.jpg (a render of docs/design/visuals/share-card.html)

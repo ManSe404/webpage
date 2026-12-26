@@ -22,4 +22,8 @@ built is in the [documentation](docs/README.md); the commands and conventions ar
   check on GitHub in the same change.
 - The `push` trigger on `main` keeps its paths filter (`website/**`, `files/cv/**`, the workflow), so a change to
   documents alone does not redeploy the site.
+- `make check` runs what CI runs (type check, tests, build, docs overview); a number the site computes gets a
+  test in `website/tests/` ([testing guide](docs/guides/testing.md)).
+- `docs/index.html` is generated from `docs/` by `make docs`: never edit it by hand, and rebuild it in the same
+  commit as a change under `docs/`.
 - A rule that must hold from now on goes into this file; the repository keeps no decision records.
