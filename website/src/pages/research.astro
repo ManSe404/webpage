@@ -3,36 +3,14 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import profile from '../data/profile.json';
 import education from '../data/education.json';
-import { hIndex as computeHIndex } from '../lib/dashboard';
+import { headline, newestFirst, peak as tallestBar, perYear as worksPerYear, topics as researchAreas } from '../lib/research';
 
-const publications = (await getCollection('publications'))
-  .map((entry) => entry.data)
-  .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
-
-// Publications per year, oldest → newest, for the activity bars.
-const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => a - b);
-const perYear = years.map((year) => ({
-  year,
-  count: publications.filter((p) => p.year === year).length,
-}));
-const peak = Math.max(...perYear.map((bucket) => bucket.count), 1);
-
-// Research areas with the number of works behind each, busiest first.
-const topics = [...new Set(publications.map((p) => p.topic))]
-  .map((topic) => ({
-    topic,
-    count: publications.filter((p) => p.topic === topic).length,
-  }))
-  .sort((a, b) => b.count - a.count || a.topic.localeCompare(b.topic));
-
-// Everything below is derived from publications.csv so the numbers can never
-// drift from the list underneath them.
-const totalCitations = publications.reduce((sum, p) => sum + p.citations, 0);
-const firstAuthorCount = publications.filter((p) => p.role === 'First author').length;
-
-// h-index: the largest h where h papers each have >= h citations. The same
-// helper feeds the home dashboard, so both pages always agree.
-const hIndex = computeHIndex(publications.map((p) => p.citations));
+// Every number on this page is computed in src/lib/research.ts from publications.csv.
+const publications = newestFirst((await getCollection('publications')).map((entry) => entry.data));
+const perYear = worksPerYear(publications);
+const peak = tallestBar(perYear);
+const topics = researchAreas(publications);
+const { totalCitations, hIndex, firstAuthorCount } = headline(publications);
 
 ---
 
