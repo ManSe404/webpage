@@ -1,7 +1,8 @@
 # Checks the Astro site in website/ and publishes it to GitHub Pages.
 #
-# Pull request: type-check (astro check) and a full build, so a frontmatter
-# typo, a broken import or a type error fails on the PR instead of on main.
+# Pull request: type-check (astro check), the offline tests and a full build,
+# so a frontmatter typo, a broken import, a type error or a wrong computed
+# number fails on the PR instead of on main.
 # Push to main: the same checks, then the build is deployed to Pages.
 #
 # The CV PDF is rendered here from files/cv/ with the CV_PHONE secret and is
@@ -92,8 +93,17 @@ jobs:
       - name: Type-check
         run: npm run check
 
+      # Offline: node --test over website/tests (computed numbers and layouts).
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      # docs/index.html is generated from docs/; this fails when it is stale.
+      - name: Check the docs overview
+        working-directory: .
+        run: make docs-check
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
