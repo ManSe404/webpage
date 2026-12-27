@@ -67,6 +67,7 @@ advisory is about `define:vars`, which the site does not use.
 | 4 | [One template for a project](#4-one-template-for-a-project) | done |
 | 5 | [CV and LinkedIn brought in line](#5-cv-and-linkedin-brought-in-line) | later, as needed |
 | 6 | [Agent instructions](#6-agent-instructions) | in progress |
+| 7 | [Tests, one command per verb and the documentation base set](#7-tests-one-command-per-verb-and-the-documentation-base-set) | in progress |
 
 ## 1. Section rail on the home page
 
@@ -151,3 +152,27 @@ the commands and the conventions in the [development guide](guides/development.m
 - **Change:** add to `AGENTS.md` the commands in `website/` and `files/cv/render.sh`, the conventions and the
   repository's rules (branch and pull request, no machine-local paths), and link it from `README.md`.
 - **Touches:** `AGENTS.md`, `README.md`.
+
+## 7. Tests, one command per verb and the documentation base set
+
+The site had no test: a wrong h-index or a honeycomb cell in the wrong place passed the type check and the
+build. The repository also had no single entry for its commands and lacked parts of the documentation layout
+the owner's repositories share.
+
+- **Done:** `npm test` (`website/tests/`, Node's test runner) covers the CSV parser, the h-index and the
+  tracked publication list, the signal chain and the honeycomb layout, and runs in the `build` job
+  ([testing guide](guides/testing.md)). The root `Makefile` has one target per verb. `docs/index.html` is
+  generated from `docs/` (`make docs`) and CI fails when it is stale. Added:
+  [personal data](architecture/personal-data.md), the [testing guide](guides/testing.md) and
+  [operations](operations/README.md).
+- **Done:** the numbers of the research page are computed in `website/src/lib/research.ts` and tested
+  (`website/tests/research.test.ts`); the built research page is byte for byte what it was.
+- **Done:** the rest of the layout: `product/users-and-problems.md`, `product/glossary.md`,
+  `architecture/components/` (eight parts), `runtime.md`, `data.md`, `deployment.md`, `crosscutting.md`,
+  `risks.md`, `reference/configuration.md`, `reference/cli.md`, `reference/api.md` and `guides/release.md`; the
+  three hand-drawn diagrams follow the shared Mermaid conventions; the notebook facts (problems, quality goals,
+  constraints, open questions, components, flows) are YAML headers, and the notebook draws them.
+- **Open:** the functions of `src/lib/dashboard.ts` that take collection entries and `src/lib/vitals.ts` have no
+  test. The vision has no measured outcome, because the site measures nothing about its visitors.
+- **Open:** `files/stefan_context.txt`, a hand-kept text summary of the profile tracked next to the site: keep
+  it here, generate it from the site data, or move it out of the repository.

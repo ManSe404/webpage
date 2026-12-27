@@ -20,8 +20,8 @@ offers is listed in the [feature catalogue](../product/features/README.md).
 - Content changes without touching a component: projects are Markdown files of frontmatter, records are JSON
   and CSV.
 - Numbers are computed from the data, so they cannot drift from it: the research page counts the publication
-  list, and the home dashboard reduces the projects, career, education and publication files in
-  `src/lib/dashboard.ts`. Only the years of experience are typed into `profile.json`.
+  list in `src/lib/research.ts`, and the home dashboard reduces the projects, career, education and publication
+  files in `src/lib/dashboard.ts`. Only the years of experience are typed into `profile.json`.
 - A typo in content fails the build instead of rendering an empty page: every collection has a Zod schema.
 - Pages work without JavaScript, except the dashboard panels, which stay closed (their cells link to a page
   instead); animations respect `prefers-reduced-motion`.
@@ -35,6 +35,25 @@ offers is listed in the [feature catalogue](../product/features/README.md).
   dependency.
 - Moving to another repository name or a custom domain means changing `site` and `base` in `astro.config.mjs`.
   The project files have no Markdown body, so no internal link is written by hand outside `withBase()`.
+
+## Components
+
+One file per part in `components/`, with what it does, where it runs, its code and how it is operated; the
+[project notebook](../index.html) draws them and their links.
+
+| Component | What it is |
+|---|---|
+| [Visitor](components/visitor.md) | a client, employer, collaborator or researcher reading the site |
+| [Owner](components/owner.md) | the person the site describes; changes it through pull requests |
+| [Content](components/content.md) | projects as Markdown frontmatter, records as JSON and CSV |
+| [Astro project](components/site.md) | pages, components, layout and the modules that compute the numbers |
+| [CV renderer](components/cv.md) | the CV from one HTML file to a PDF |
+| [Check and deploy workflow](components/workflow.md) | the one GitHub Actions workflow |
+| [GitHub Pages](components/pages.md) | serves the built site |
+| [Google Fonts](components/fonts.md) | serves the fonts to the visitor's browser |
+
+The other architecture documents: [runtime](runtime.md), [data](data.md), [deployment](deployment.md),
+[crosscutting](crosscutting.md), [personal data](personal-data.md), [risks](risks.md).
 
 ## Building blocks
 
@@ -91,7 +110,7 @@ There is no runtime beyond the browser. The flow that matters is check, build an
 
 | Event | What runs |
 |---|---|
-| Every pull request, whatever it touches | The build job: `npm ci`, render the CV (WeasyPrint, `CV_PHONE` secret, a placeholder number when the pull request gets no secrets) and check its fonts, `npm run check` (astro check), `npm run build`. Nothing is uploaded or deployed. |
+| Every pull request, whatever it touches | The build job: `npm ci`, render the CV (WeasyPrint, `CV_PHONE` secret, a placeholder number when the pull request gets no secrets) and check its fonts, `npm run check` (astro check), `npm test`, `npm run build`, the docs check. Nothing is uploaded or deployed. |
 | Push to `main` touching `website/`, `files/cv/` or the workflow | The same checks and build, then `website/dist` is uploaded as the Pages artifact and the deploy job publishes it to the `github-pages` environment. |
 | Manual run (`workflow_dispatch`) | The same as a push to `main`. |
 
@@ -131,9 +150,8 @@ The hand-written site this replaced is not in the working tree; it is kept at th
 ## Open
 
 - WeasyPrint is not declared anywhere in the repository; which version renders the CV is not recorded.
-- There are no tests: CI type-checks and builds, nothing more. The logic worth a test is the CSV parser in
-  `src/lib/csv.ts`, the counting in `src/pages/research.astro` and `src/lib/dashboard.ts`, and the honeycomb
-  placement in `src/components/hive/ProjectHive.astro`.
+- What the tests leave out is listed in the [testing guide](../guides/testing.md#not-covered): the functions
+  of `src/lib/dashboard.ts` that take collection entries, `src/lib/vitals.ts` and the pages in a browser.
 - With JavaScript, a link to one project (`#<group>-<id>`) does not open its popup: `ProjectHive.astro` does
   not read the address, so a single project cannot be linked to.
 - `body` has `overflow-x: hidden` in `global.css`, so content wider than the screen is cut off instead of

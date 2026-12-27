@@ -12,6 +12,7 @@ npm run dev     # local dev at http://localhost:4321/webpage
 npm run build   # static output to dist/
 npm run preview # serve the built output
 npm run check   # type-check .astro and .ts files
+npm test        # offline tests of the computed numbers and layouts (tests/)
 ```
 
 ## Where content lives
@@ -73,7 +74,7 @@ column periodically and the numbers above it update themselves.
 
 | Event | What runs |
 | --- | --- |
-| Every pull request | `npm ci`, `npm run check`, `npm run build` as the job `build` |
+| Every pull request | `npm ci`, `npm run check`, `npm test`, `npm run build` as the job `build` |
 | Push to `main` touching `website/` or the workflow | the same checks, then `website/dist` is deployed to GitHub Pages |
 | Manual dispatch | the same as a push to `main` — redeploys the current `main` |
 

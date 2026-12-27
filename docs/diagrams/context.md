@@ -1,25 +1,34 @@
 # Context
 
-Who uses the site and what it touches outside itself. The site is static: after the deploy nothing of it runs
-except the small scripts in the visitor's browser.
+## Question
+
+Who uses the site and what does it touch outside itself?
+
+## Diagram
+
+The site is static: after the deploy nothing of it runs except the small scripts in the visitor's browser.
 
 ```mermaid
 flowchart LR
-    visitor(["Visitor<br/>client, employer, collaborator, researcher"])
-    owner(["Owner<br/>edits content through pull requests"])
+    usr_visitor(["Visitor<br/>client, employer, collaborator, researcher"])
+    usr_owner(["Owner<br/>edits content through pull requests"])
 
-    site["Portfolio site<br/>static pages on GitHub Pages,<br/>project site under /webpage"]
+    svc_site["Portfolio site<br/>static pages on GitHub Pages, project site under /webpage"]:::shipped
 
-    github["GitHub<br/>repository, pull requests,<br/>Actions, Pages"]
-    fonts["Google Fonts<br/>font stylesheet and files"]
-    profiles["Outside profiles and papers<br/>LinkedIn, GitHub, Google Scholar,<br/>ResearchGate, DOIs, project links"]
+    ext_github["GitHub<br/>repository, pull requests, Actions, Pages"]
+    ext_fonts["Google Fonts<br/>font stylesheet and files"]
+    ext_profiles["Outside profiles and papers<br/>LinkedIn, GitHub, Google Scholar, ResearchGate, DOIs, project links"]
 
-    visitor -- "reads pages, downloads the CV" --> site
-    visitor -- "loads fonts" --> fonts
-    visitor -- "follows links" --> profiles
-    owner -- "pull request, merge into main" --> github
-    github -- "builds and publishes" --> site
+    usr_visitor -->|"reads pages and downloads the CV, HTTPS"| svc_site
+    usr_visitor -->|"loads fonts, HTTPS"| ext_fonts
+    usr_visitor -->|"follows links, HTTPS"| ext_profiles
+    usr_owner -->|"opens and merges a pull request, git"| ext_github
+    ext_github -->|"builds and publishes, Actions"| svc_site
+    classDef shipped fill:#221a0f,stroke:#8ae0a3,stroke-width:2px,color:#f7f0e3
 ```
 
+## Notes
+
 Nothing on the site sends data anywhere: there are no forms, no analytics and no requests from page scripts.
-The email link opens the visitor's own mail client.
+The email link opens the visitor's own mail client. The same picture as components and links is in
+[architecture/components/](../architecture/overview.md#components).
